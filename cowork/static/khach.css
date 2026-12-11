@@ -38,6 +38,7 @@ p{margin:0 0 12px}
 .kh-alert-ok{background:var(--ok-bg);color:var(--ok)}
 .kh-alert-err{background:var(--err-bg);color:var(--err)}
 .kh-links{font-size:14px;margin-top:16px}
+.kh-ts-note{font-size:12.5px;color:var(--muted);margin:8px 0 0;text-align:center}
 .kh-foot{font-size:12.5px;color:var(--muted);padding-bottom:24px;text-align:center;line-height:1.6}
 .kh-foot p{margin:0 0 6px}
 .kh-foot strong{color:inherit;font-weight:700}

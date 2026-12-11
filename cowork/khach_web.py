@@ -457,7 +457,7 @@ async def dang_ky(request: Request, ho_ten: str = Form(""), sdt: str = Form(""),
                 return _form_dang_ky(request, 429, form=form,
                                      loi="Bạn đã thử quá nhiều lần. Vui lòng đợi 1 phút rồi thử lại.")
             return _form_dang_ky(request, 400, form=form,
-                                 loi="Vui lòng xác nhận bạn không phải máy rồi gửi lại.")
+                                 loi="Hệ thống đang xác minh chống spam. Vui lòng đợi vài giây rồi bấm Đăng ký lại.")
     if khach.tu_dong_bat():
         return await _dang_ky_tu_dong(request, ho_ten, sdt, email, mat_khau, mat_khau_2, dong_y)
     return await _chay_kdf(request, _dang_ky, request, ho_ten, sdt, email, mat_khau,

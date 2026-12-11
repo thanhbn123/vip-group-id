@@ -3009,3 +3009,18 @@ def test_chan_trang_phap_ly_tren_trang_khach(kh, path):
     for p in CHINH_SACH:
         assert f'href="https://www.vipgroup.com.vn/{p}/"' in f, p
     assert "style=" not in f, "CSP style-src 'self': không dùng style nội tuyến"
+
+
+def test_turnstile_chi_hien_khi_can(kh, monkeypatch):
+    """11/12/2026: Turnstile interaction-only — không chừa khoảng trống; có dòng nhắc đợi vài giây; CSP mở Cloudflare."""
+    monkeypatch.setattr(config, "KHACH_TURNSTILE_SITE_KEY", "0x4AAAAAAAkhoa-site")
+    monkeypatch.setenv("COWORK_KHACH_TURNSTILE_SECRET", "0x4AAAAAAAkhoa-bi-mat")
+    r = kh.get("/tai-khoan/dang-ky")
+    assert r.status_code == 200
+    assert 'class="cf-turnstile"' in r.text and 'data-appearance="interaction-only"' in r.text
+    assert 'data-action="khach_dang_ky"' in r.text and "đợi vài giây" in r.text
+    assert "script-src https://challenges.cloudflare.com" in r.headers["content-security-policy"]
+    monkeypatch.delenv("COWORK_KHACH_TURNSTILE_SECRET")
+    monkeypatch.setattr(config, "KHACH_TURNSTILE_SECRET_FILE", config.BASE_DIR / "khong-co-file")
+    r2 = kh.get("/tai-khoan/dang-ky")
+    assert "cf-turnstile" not in r2.text and "đợi vài giây" not in r2.text
