@@ -24,9 +24,11 @@
   <label class="kh-field"><span>Mật khẩu</span>
     <input type="password" name="mat_khau" required maxlength="200" autocomplete="current-password"></label>
   {% if thu_thach %}
-  <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-action="{{ turnstile_action }}"></div>
+  {# interaction-only: Cloudflare xác nhận ngầm, chỉ hiện ô khi cần tương tác ⇒ không chừa khoảng trống (owner duyệt 11/12/2026) #}
+  <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-action="{{ turnstile_action }}" data-appearance="interaction-only"></div>
   {% endif %}
   <button class="kh-btn" type="submit">Đăng nhập</button>
+  {% if thu_thach %}<p class="kh-ts-note">Nếu chưa gửi được, vui lòng đợi vài giây rồi bấm lại.</p>{% endif %}
 </form>
 {% if thu_thach %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
 <p class="kh-links"><a href="/tai-khoan/quen-mat-khau">Quên mật khẩu?</a> · <a href="{{ URL_DANGKY }}/tai-khoan/dang-ky">Đăng ký tài khoản</a></p>

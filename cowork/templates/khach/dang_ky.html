@@ -24,9 +24,11 @@
   <label class="kh-check"><input type="checkbox" name="dong_y" value="1" required>
     <span>Tôi đồng ý để VIP GROUP xử lý thông tin cá nhân (họ tên, số điện thoại, email nếu có) nhằm cung cấp dịch vụ, theo chính sách bảo mật và điều khoản sử dụng.</span></label>
   {% if thu_thach %}
-  <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-action="{{ turnstile_action }}"></div>
+  {# interaction-only: Cloudflare xác nhận ngầm, chỉ hiện ô khi cần tương tác ⇒ không chừa khoảng trống (owner duyệt 11/12/2026) #}
+  <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}" data-action="{{ turnstile_action }}" data-appearance="interaction-only"></div>
   {% endif %}
   <button class="kh-btn" type="submit">Đăng ký</button>
+  {% if thu_thach %}<p class="kh-ts-note">Nếu chưa gửi được, vui lòng đợi vài giây rồi bấm lại.</p>{% endif %}
 </form>
 {% if thu_thach %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endif %}
 <p class="kh-links">Đã có tài khoản? <a href="{{ URL_DANGNHAP }}/tai-khoan/dang-nhap">Đăng nhập</a></p>
