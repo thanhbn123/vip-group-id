@@ -23,8 +23,19 @@
     {% block content %}{% endblock %}
   </section>
 </main>
-<footer class="kh-foot kh-wrap">
-  <p>© 2026 {{ BRAND }} · Dữ liệu được bảo vệ, mọi đăng nhập đều được ghi nhật ký.</p>
+<footer class="kh-foot kh-wrap" aria-label="Thông tin doanh nghiệp">
+  {# Chân trang pháp lý — thông báo nền tảng TMĐT (owner duyệt 11/12/2026), giống hệt cổng khách CRM (web-portal/index.html). #}
+  <p><strong>CÔNG TY TNHH VIP GROUP</strong> · Mã số doanh nghiệp 4900951703 · Đăng ký lần đầu ngày 21/10/2026 · Người đại diện theo pháp luật: Dương Văn Thành — Giám đốc</p>
+  <p>Địa chỉ: Số 183 đường Bắc Sơn, Phường Kỳ Lừa, Tỉnh Lạng Sơn, Việt Nam · Hotline/Zalo <a href="tel:0961102655">0961 102 655</a> · <a href="mailto:viporder@vipgroup.com.vn">viporder@vipgroup.com.vn</a></p>
+  <nav class="kh-legal" aria-label="Chính sách">
+    <a href="https://www.vipgroup.com.vn/dieu-khoan/">Điều khoản giao dịch chung</a>
+    <a href="https://www.vipgroup.com.vn/chinh-sach-van-chuyen/">Vận chuyển &amp; giao nhận</a>
+    <a href="https://www.vipgroup.com.vn/chinh-sach-doi-tra/">Đổi trả, hoàn tiền &amp; hủy đơn</a>
+    <a href="https://www.vipgroup.com.vn/chinh-sach-thanh-toan/">Thanh toán &amp; đặt cọc</a>
+    <a href="https://www.vipgroup.com.vn/giai-quyet-khieu-nai/">Giải quyết khiếu nại</a>
+    <a href="https://www.vipgroup.com.vn/chinh-sach-bao-mat/">Chính sách bảo mật</a>
+  </nav>
+  <p class="kh-foot-note">© 2026 {{ BRAND }} · Dữ liệu được bảo vệ, mọi đăng nhập đều được ghi nhật ký.</p>
 </footer>
 </body>
 </html>

@@ -2988,3 +2988,24 @@ def test_a4_tep_pilot_khong_doc_duoc_fail_closed(kh, crm, pilot, monkeypatch):
         conn.close()
     khach._pilot_cache.update(khoa=None)
     assert dang_ky(KC(), 5).status_code == 303  # sửa quyền ⇒ hoạt động lại
+
+
+# ------------------------------------------------------------------ chân trang pháp lý (TMĐT, 11/12/2026)
+CHINH_SACH = ("dieu-khoan", "chinh-sach-van-chuyen", "chinh-sach-doi-tra", "chinh-sach-thanh-toan",
+              "giai-quyet-khieu-nai", "chinh-sach-bao-mat")
+
+
+@pytest.mark.parametrize("path", ["/tai-khoan/dang-nhap", "/tai-khoan/dang-ky", "/tai-khoan/quen-mat-khau"])
+def test_chan_trang_phap_ly_tren_trang_khach(kh, path):
+    """Thông báo nền tảng TMĐT: mọi trang khách có thông tin doanh nghiệp + 6 link chính sách www (giống cổng khách CRM)."""
+    r = kh.get(path)
+    assert r.status_code == 200, r.text[:300]
+    i = r.text.find('<footer class="kh-foot')
+    assert i > r.text.find("</main>") > 0, "chân trang nằm sau <main>"
+    f = r.text[i:]
+    for s in ("CÔNG TY TNHH VIP GROUP", "4900951703", "21/10/2026", "Dương Văn Thành", "Số 183 đường Bắc Sơn",
+              'href="tel:0961102655"', 'href="mailto:viporder@vipgroup.com.vn"'):
+        assert s in f, s
+    for p in CHINH_SACH:
+        assert f'href="https://www.vipgroup.com.vn/{p}/"' in f, p
+    assert "style=" not in f, "CSP style-src 'self': không dùng style nội tuyến"
