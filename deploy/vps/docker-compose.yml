@@ -19,9 +19,21 @@ services:
       - /tmp
     security_opt:
       - no-new-privileges:true
+    # Nối CRM production: VIP ID gọi http://vipcrm6-prod-app-1:5175 (gửi đăng ký khách), CRM gọi http://cowork-staging:8899.
+    # Trước đây nối tay (docker network connect) → mỗi lần tạo lại container là mất, đăng ký kẹt (sự cố 11–12/12/2026).
+    networks:
+      - default
+      - crm
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8899/api/health', timeout=3).status==200 else 1)"]
       interval: 30s
       timeout: 5s
       retries: 3
       start_period: 10s
+
+networks:
+  default: {}
+  # Mạng do compose production CRM tạo (project vipcrm6-prod, mạng edge). CRM phải chạy trước khi up VIP ID.
+  crm:
+    name: vipcrm6-prod_edge
+    external: true
